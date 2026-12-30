@@ -1,0 +1,125 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798142035506,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798142035506,
+      "tag": "0002_pilot_scenes_album_idmap",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798143592629,
+      "tag": "0003_step3_core_domains",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798144006386,
+      "tag": "0004_step4_album_media_and_voice_clips",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798144564432,
+      "tag": "0005_audit_p0_migration_id_thumbs",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798157604848,
+      "tag": "0006_app_state_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798176989587,
+      "tag": "0007_owner_and_character_library",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1798181800850,
+      "tag": "0008_multi_char_unique_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1798191120170,
+      "tag": "0009_character_library_persona",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1798198813535,
+      "tag": "0010_mall_items_and_outfit_source",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1798225346207,
+      "tag": "0011_v1_9_0_thumb_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1798260822576,
+      "tag": "0012_visit_rooms_passes_participants_messages_venues",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1798261709146,
+      "tag": "0013_visit_messages_blob_sha256",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1798300000000,
+      "tag": "0014_visit_messages_remote_id",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1798400000000,
+      "tag": "0015_visit_rooms_auto",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1798400000001,
+      "tag": "0016_visit_messages_voice",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1798400000002,
+      "tag": "0017_visit_participants_pass_status",
+      "breakpoints": true
+    }
+  ]
+}

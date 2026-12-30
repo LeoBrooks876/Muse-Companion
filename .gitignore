@@ -1,0 +1,17 @@
+node_modules/
+dist/*
+!dist/skill.zip
+!dist/skill.zip.sha256
+.space-build/
+app.db*
+blobs/
+audits/
+*.local
+.env*
+*.tsbuildinfo.*
+space/server/dist/
+space/client/dist/
+__pycache__/
+*.pyc
+docs/临时/
+docs/90套/

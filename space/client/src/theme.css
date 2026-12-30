@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+}
+
+/* v1.8.0-P1 设计系统底座：三层表面（画布/卡片/内嵌次级）+
+   3 套可切换主题色（html[data-accent]，localStorage 持久化）。
+   卡片内子区域用 --surface-subtle 底色区分，不再套实线/虚线框；
+   --border 只留列表分割线与输入框描边。 */
+:root {
+  color-scheme: light dark;
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --surface-subtle: #f0eee9;
+  --surface-muted: var(--surface-subtle);
+  --text: #262624;
+  --dim: #6f6a5f;
+  --border: #e5e1d8;
+  --shadow-card: 0 1px 2px rgba(80, 60, 40, 0.05), 0 8px 24px rgba(80, 60, 40, 0.06);
+  --shadow-soft: var(--shadow-card);
+  --ok: #2e7d5b;
+  --bad: #b3261e;
+  --bad-soft: #fbeae8;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+  /* warm 暖陶琥珀（默认，中性温润、男女皆宜）。
+     主色较方案表值微调深一档，保证白字对比度 ≥ 4.5:1。 */
+  --accent: #ad5e3f;
+  --accent-hover: #9c5236;
+  --accent-soft: #f8ebe4;
+  --on-accent: #ffffff;
+}
+:root[data-accent="slate"] {
+  --accent: #3e6b89;
+  --accent-hover: #315770;
+  --accent-soft: #e8f0f6;
+  --on-accent: #ffffff;
+}
+:root[data-accent="rose"] {
+  --accent: #c14564;
+  --accent-hover: #b03c5b;
+  --accent-soft: #fbe9ee;
+  --on-accent: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141312;
+    --surface: #1e1c1a;
+    --surface-subtle: #272421;
+    --text: #f0ede6;
+    --dim: #a8a196;
+    --border: #34302b;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --ok: #5cb894;
+    --bad: #f08a80;
+    --bad-soft: #3a2320;
+    --accent: #e0936f;
+    --accent-hover: #eba787;
+    --accent-soft: #33211a;
+    --on-accent: #2a160c;
+  }
+  :root[data-accent="slate"] {
+    --accent: #7aa9c9;
+    --accent-hover: #91bad6;
+    --accent-soft: #1b2832;
+    --on-accent: #10222f;
+  }
+  :root[data-accent="rose"] {
+    --accent: #ea7292;
+    --accent-hover: #f08aa5;
+    --accent-soft: #3a1f28;
+    --on-accent: #2a0f18;
+  }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+  button:not(:disabled), [role="button"], summary, select {
+    cursor: pointer;
+  }
+  body {
+    font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+}
+
+/* v2.0.5：标题统一黑体（原宋体未加载 webfont、靠系统回退与正文混排
+   观感不一致）；类名保留兼容存量调用，字重靠 font-semibold 区分。 */
+.font-serif-d {
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* 一级导航 rail：容器内横向滚动，隐藏滚动条，页面本身不横滚 */
+.rail-scroll {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.rail-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* 极轻动效（v1.8.0-P1）：页签淡入 / 弹窗 / 抽屉 / Toast */
+@keyframes tab-enter { from { opacity: 0; } to { opacity: 1; } }
+.tab-enter {
+  /* 只用透明度：transform 会困住内部 fixed 全屏层/抽屉 */
+  animation: tab-enter 0.18s ease;
+}
+@keyframes anim-fade { from { opacity: 0; } to { opacity: 1; } }
+.anim-fade { animation: anim-fade 0.18s ease; }
+@keyframes anim-modal {
+  from { opacity: 0; transform: scale(0.97) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.anim-modal { animation: anim-modal 0.18s ease; }
+@keyframes anim-drawer-right {
+  from { opacity: 0.4; transform: translateX(28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.anim-drawer-right { animation: anim-drawer-right 0.22s ease; }
+@keyframes anim-drawer-bottom {
+  from { opacity: 0.4; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.anim-drawer-bottom { animation: anim-drawer-bottom 0.22s ease; }
+@keyframes anim-toast {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.anim-toast { animation: anim-toast 0.2s ease; }
+/* 响应式组合：手机底部 Sheet 上滑，桌面抽屉右滑 / 弹窗淡入缩放 */
+.anim-drawer { animation: anim-drawer-bottom 0.22s ease; }
+.anim-sheet { animation: anim-drawer-bottom 0.22s ease; }
+@media (min-width: 640px) {
+  .anim-drawer { animation: anim-drawer-right 0.22s ease; }
+  .anim-sheet { animation: anim-modal 0.18s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-enter, .anim-fade, .anim-modal,
+  .anim-drawer-right, .anim-drawer-bottom, .anim-toast,
+  .anim-drawer, .anim-sheet {
+    animation: none;
+  }
+}

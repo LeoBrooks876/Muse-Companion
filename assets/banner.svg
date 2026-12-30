@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF9E6"/><stop offset=".55" stop-color="#FFF0D6"/><stop offset="1" stop-color="#FFE3EC"/></linearGradient></defs>
+<rect width="1600" height="520" rx="36" fill="url(#bg)"/>
+<circle cx="1420" cy="60" r="210" fill="#FFE29A" opacity=".45"/>
+<circle cx="1500" cy="470" r="170" fill="#FFC7D6" opacity=".45"/>
+<circle cx="120" cy="470" r="130" fill="#FFE29A" opacity=".35"/>
+<ellipse cx="330" cy="452" rx="150" ry="24" fill="#E8A13A" opacity=".20"/>
+
+<g transform="translate(330,262) scale(1.22) rotate(-7)">
+  <!-- peel back -->
+  <path d="M0,-120 C55,-95 95,-30 88,45 C82,105 45,150 -5,165 C35,110 42,45 28,-25 C18,-75 8,-105 0,-120Z" fill="#F7C948"/>
+  <path d="M0,-120 C-60,-100 -100,-35 -92,42 C-86,100 -48,148 0,165 C-38,108 -45,40 -30,-28 C-20,-75 -8,-105 0,-120Z" fill="#F9D976"/>
+  <!-- inner fruit -->
+  <path d="M0,-128 C38,-88 52,-20 42,55 C34,112 16,148 0,168 C-16,148 -34,112 -42,55 C-52,-20 -38,-88 0,-128Z" fill="#FFF3C4"/>
+  <!-- stem -->
+  <path d="M-10,-122 Q0,-152 22,-158 Q28,-138 12,-120 Q0,-112 -10,-122Z" fill="#7A4A21"/>
+  <!-- face -->
+  <circle cx="-16" cy="18" r="6" fill="#4A2C14"/>
+  <circle cx="18" cy="18" r="6" fill="#4A2C14"/>
+  <circle cx="-14" cy="15" r="2" fill="#fff"/>
+  <circle cx="20" cy="15" r="2" fill="#fff"/>
+  <path d="M-8,36 Q2,46 12,36" fill="none" stroke="#4A2C14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="36" rx="11" ry="7" fill="#F6A5B8" opacity=".85"/>
+  <ellipse cx="32" cy="36" rx="11" ry="7" fill="#F6A5B8" opacity=".85"/>
+</g>
+<path d="M150 110 l8 20 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8z" fill="#F7C948"/>
+<path d="M520 92 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z" fill="#F28BA8"/>
+<text x="620" y="205" font-family="Georgia,'Times New Roman',serif" font-size="104" font-weight="700" letter-spacing="2" fill="#4A2C14">Muse Partner</text>
+<text x="624" y="278" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="44" letter-spacing="14" fill="#8A5A1E">角 色 陪 伴 系 统</text>
+<text x="624" y="348" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="32" fill="#7A5A3A">她有档案、有声音、有衣橱、有相册，也会主动找你</text>
+<g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="25" fill="#7A4A21">
+<rect x="624" y="386" width="150" height="48" rx="24" fill="#FFFFFF" opacity=".75"/><text x="699" y="419" text-anchor="middle">🍌 陪伴</text>
+<rect x="792" y="386" width="150" height="48" rx="24" fill="#FFFFFF" opacity=".75"/><text x="867" y="419" text-anchor="middle">💛 记忆</text>
+<rect x="960" y="386" width="170" height="48" rx="24" fill="#FFFFFF" opacity=".75"/><text x="1045" y="419" text-anchor="middle">🌙 支线故事</text>
+</g></svg>

@@ -1,0 +1,6 @@
+# 文本统一 LF（v1.6.2）：防 Windows 检出 CRLF 污染产物哈希
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.jpg binary
+*.zip binary

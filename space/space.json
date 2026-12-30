@@ -1,0 +1,9 @@
+{
+  "description": "v2.0.23 复审收口：patchCharacterDoc改[fresh]复读兜底不依赖UPDATE...RETURNING、voice/gaps TTL清理改await、备份GC删净判定防误判+毒丸自愈、completeWithTimeout防未处理拒绝、版本说明口径修正。角色陪伴系统：迎客先看图再回复、真发语音真发照片、房间轮次上限取消只保留已聊计数、迎客自动回复无上限，手机导航两行八功能，主人身份卡全局唯一，林知遥作初始设定（41张深度卡、相册22张、三视图）。",
+  "entry": "client/dist/index.html",
+  "name": "角色陪伴系统",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "<空间slug>",
+  "version": "v2.0.23"
+}

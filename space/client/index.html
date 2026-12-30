@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
+         lives outside the space's routes and fails auth. -->
+    <link rel="icon" href="data:," />
+    <!-- 版本号只作内部识别（meta + 备份页页脚），不进空间名称/标题 -->
+    <meta name="app-version" content="v2.0.23" />
+    <title>角色陪伴系统</title>
+    <script>
+      // v1.8.0-P1 主题色防闪：首屏绘制前同步读 localStorage 设 data-accent
+      try {
+        var accent = localStorage.getItem("mp-theme-accent");
+        if (accent === "slate" || accent === "rose" || accent === "warm") {
+          document.documentElement.dataset.accent = accent;
+        }
+      } catch (e) { /* 隐私模式下用默认暖陶 */ }
+    </script>
+    <style>
+      /* 冷打开先给加载提示，不白屏（React 挂载后整块替换） */
+      .boot-shell {
+        min-height: 100dvh; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 12px;
+        background: #f6f5f2; color: #262624;
+        font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      .boot-shell .boot-name { font-size: 20px; font-weight: 600; }
+      .boot-shell .boot-hint { font-size: 14px; color: #6f6a5f; }
+      .boot-shell .boot-dot {
+        width: 10px; height: 10px; border-radius: 999px; background: #b46444;
+        animation: boot-pulse 1s ease-in-out infinite;
+      }
+      @keyframes boot-pulse { 50% { opacity: 0.25; transform: scale(0.7); } }
+      @media (prefers-color-scheme: dark) {
+        .boot-shell { background: #141312; color: #f0ede6; }
+        .boot-shell .boot-hint { color: #a39c8f; }
+        .boot-shell .boot-dot { background: #e0936f; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-shell .boot-dot { animation: none; }
+      }
+    </style>
+    <script src="./src/main.tsx" type="module"></script>
+  </head>
+  <body>
+    <div data-generated-space-root="">
+      <div class="boot-shell" role="status" aria-label="正在打开角色陪伴系统">
+        <span class="boot-dot" aria-hidden="true"></span>
+        <span class="boot-name">角色陪伴系统</span>
+        <span class="boot-hint">正在打开，稍等一下…</span>
+      </div>
+    </div>
+    <script>
+      // 看门狗：15 秒还没挂载（首包下载失败/卡住）就露出重试按钮，
+      // 不让主人对着加载提示干等；正常挂载后 boot-shell 被替换，此脚本无动作。
+      setTimeout(function () {
+        var shell = document.querySelector(".boot-shell");
+        if (!shell) return;
+        var hint = shell.querySelector(".boot-hint");
+        if (hint) hint.textContent = "打开有点慢，可能是网络卡了一下。";
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "重新打开";
+        btn.style.cssText =
+          "margin-top:8px;border:0;border-radius:999px;padding:10px 22px;" +
+          "background:#ad5e3f;color:#fff;font-size:15px;cursor:pointer";
+        btn.onclick = function () { window.location.reload(); };
+        shell.appendChild(btn);
+      }, 15000);
+    </script>
+  </body>
+</html>

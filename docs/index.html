@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muse Companion · 通用多角色 AI 情感陪伴系统</title>
+  <meta name="description" content="Muse Companion（Muse Partner 角色陪伴系统）：41 张深度角色卡、51 套常规款服装商城与试衣间、36 套生活场景、12 条 Edge 预置秒听语音、剧情支线与跨空间多人出游。MIT 协议开源。" />
+  <style>
+    :root {
+      --bg-cream: #fff9e6;
+      --bg-peach: #fff0d6;
+      --bg-blush: #ffe3ec;
+      --card: rgba(255, 255, 255, 0.86);
+      --card-solid: #ffffff;
+      --text: #4a2c14;
+      --text-soft: #7a5a3a;
+      --text-muted: #8a6c52;
+      --accent: #b76e79;
+      --accent-dark: #97505b;
+      --gold: #f7c948;
+      --gold-soft: #fff3c4;
+      --border: rgba(183, 110, 121, 0.18);
+      --shadow: 0 12px 32px rgba(74, 44, 20, 0.08);
+      --shadow-sm: 0 4px 16px rgba(74, 44, 20, 0.06);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 226, 154, 0.45), transparent 36%),
+        radial-gradient(circle at 90% 18%, rgba(255, 199, 214, 0.45), transparent 38%),
+        linear-gradient(155deg, var(--bg-cream) 0%, var(--bg-peach) 48%, var(--bg-blush) 100%);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(100% - 32px, var(--max-w));
+      margin: 0 auto;
+    }
+
+    /* Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255, 249, 230, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, #f6a5b8 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.92rem;
+    }
+    .nav-links a { color: var(--text-soft); font-weight: 500; }
+    .nav-links a:hover { color: var(--accent-dark); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 42px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      color: var(--accent-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "PingFang SC", serif;
+      font-size: clamp(2.3rem, 5.5vw, 3.8rem);
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    .hero .subtitle {
+      margin: 10px 0 14px;
+      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+      color: #8a5a1e;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+    }
+    .hero .tagline {
+      margin: 0 auto 28px;
+      max-width: 780px;
+      color: var(--text-soft);
+      font-size: 1.03rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 38px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, #c9818c 100%);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(183, 110, 121, 0.34);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%); }
+    .btn-secondary {
+      background: var(--card-solid);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary:hover { background: var(--gold-soft); }
+    .btn-discord { background: #5865f2; color: #fff; }
+    .btn-telegram { background: #2ca5e0; color: #fff; }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      line-height: 1.2;
+    }
+    .stat-label {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0 8px;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--text);
+    }
+    .section-head p {
+      margin: 0 auto;
+      max-width: 680px;
+      color: var(--text-soft);
+    }
+
+    /* Install Box */
+    .install-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .install-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .install-header strong {
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+    .copy-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+    .copy-btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .copy-btn.copied { background: #2e8555; }
+    .install-prompt {
+      margin: 0;
+      padding: 18px 20px;
+      border-radius: var(--radius-sm);
+      background: #fffdf7;
+      border: 1px dashed rgba(183, 110, 121, 0.45);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "PingFang SC", monospace;
+      font-size: 0.89rem;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .install-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .step-item {
+      background: rgba(255, 243, 196, 0.45);
+      border: 1px solid rgba(232, 161, 58, 0.22);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+    }
+    .step-item span {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      line-height: 22px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.78rem;
+      margin-bottom: 6px;
+    }
+
+    /* Feature Grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feature-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .feature-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .ssot-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: rgba(255, 227, 236, 0.85);
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+
+    /* Screenshots */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .shot-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .shot-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .shot-frame {
+      aspect-ratio: 9 / 16;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fdf6ef;
+      border: 1px solid rgba(74, 44, 20, 0.08);
+    }
+    .shot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .shot-caption {
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .gallery-more {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    /* Docs */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .doc-link {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .doc-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .doc-link strong { font-size: 0.96rem; color: var(--accent-dark); }
+    .doc-link span { font-size: 0.85rem; color: var(--text-soft); }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding: 32px 0 42px;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      font-weight: 600;
+    }
+    .disclaimer {
+      max-width: 860px;
+      margin: 0 auto;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(34, 20, 12, 0.78);
+      backdrop-filter: blur(6px);
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-panel {
+      position: relative;
+      max-width: min(92vw, 520px);
+      max-height: 92vh;
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      overflow: auto;
+      text-align: center;
+    }
+    .lightbox-panel img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+    .lightbox-title {
+      margin-top: 10px;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .docs-grid { grid-template-columns: repeat(2, 1fr); }
+      .install-steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .hero { padding-top: 40px; }
+      .feature-grid, .docs-grid, .install-steps { grid-template-columns: 1fr; }
+      .nav-links { gap: 12px; font-size: 0.85rem; }
+      .install-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true">🌙</span>
+        <span>Muse Companion</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#install">一句话安装</a>
+        <a href="#features">核心功能</a>
+        <a href="#screenshots">页面截图</a>
+        <a href="#docs">专题指南</a>
+        <a href="https://github.com/LeoBrooks876/Muse-Companion" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <section class="hero">
+        <div class="badge">v2.0.23 · MIT Open Source</div>
+        <h1>Muse Companion</h1>
+        <div class="subtitle">Muse Partner 角色陪伴系统</div>
+        <p class="tagline">
+          多角色大厅 · 此刻状态 · 衣橱商城与试衣间 · 36 套生活场景 · 声音秒听 · 剧情支线 · 跨空间多人出游<br />
+          完全可定制的多角色架构：支持从 41 张内置深度角色卡一键创建，也可从零定义专属角色与全局主人身份。
+        </p>
+
+        <div class="cta-group">
+          <a class="btn btn-primary" href="#install">⚡ 一句话安装</a>
+          <a class="btn btn-secondary" href="https://github.com/LeoBrooks876/Muse-Companion/releases/latest" target="_blank" rel="noopener">下载 v2.0.23 技能包</a>
+          <a class="btn btn-secondary" href="https://github.com/LeoBrooks876/Muse-Companion" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a class="btn btn-discord" href="https://discord.gg/XyyVZTNTd" target="_blank" rel="noopener">Discord</a>
+          <a class="btn btn-telegram" href="https://t.me/jspbjl" target="_blank" rel="noopener">Telegram</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-value">41 张</div>
+            <div class="stat-label">深度角色卡</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">51 套</div>
+            <div class="stat-label">常规款商城服装</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">36 套</div>
+            <div class="stat-label">生活与氛围场景</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">12 条</div>
+            <div class="stat-label">Edge 预置秒听语音</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="install">
+        <div class="section-head">
+          <h2>⚡ 一句话安装</h2>
+          <p>复制下方指令发给你的 Muse，即可自动完成仓库拉取、技能安装、空间搭建与定时任务配置。</p>
+        </div>
+
+        <div class="install-card">
+          <div class="install-header">
+            <strong>复制这一句发给 Muse 👇</strong>
+            <button type="button" class="copy-btn" id="copyInstallBtn">复制安装指令</button>
+          </div>
+          <pre class="install-prompt" id="installPrompt">请帮我安装 Muse Partner 角色陪伴系统：仓库 https://github.com/LeoBrooks876/Muse-Companion ，先读 README.md 和 SKILL.md，安装 dist/skill.zip 技能包（含 prompts/），用 space/ 源码为我新建空间，新建空间的默认显示名必须为「角色陪伴系统」（不得自动起名为 Muse Partner 或写死具体角色名，我显式指定时从我）；用一张表单一次问完角色资料（名字、长相参考图、城市、性格、开关），主人身份卡在大厅填一次全局复用；自动创建并绑定专属陪伴旁聊「陪伴-&lt;角色名&gt;」再配四个定时（muse-partner-proactive 每5分钟、muse-partner-story-branch 每1分钟、muse-partner-auto-backup 每30分钟、muse-partner-visit-auto 每2分钟出访全自动，正文模板见 docs/开发/定时任务安装清单.md，主动和自动备份默认关）；首张参考图直接分析穿搭录入日常常服；语音可选默认关，12 条 Edge 预置样音开箱秒播（Fish 只用免费模型 s3-pro-free，API key 走安全输入、绝不写进仓库）；装完逐项自查并把空间发我验收，没接通的如实说明。</pre>
+
+          <div class="install-steps">
+            <div class="step-item"><span>1</span><br />拉取仓库，安装 <code>dist/skill.zip</code> 技能包</div>
+            <div class="step-item"><span>2</span><br />一张表单问完角色资料与偏好开关</div>
+            <div class="step-item"><span>3</span><br />新建空间并导入角色卡、场景、商城与预置样音</div>
+            <div class="step-item"><span>4</span><br />绑定专属旁聊并配置四条定时任务</div>
+            <div class="step-item"><span>5</span><br />逐项自查并交付空间验收</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="section-head">
+          <h2>核心功能模块</h2>
+          <p>全站遵循<strong>单一真源</strong>原则：8 个高频主导航 + 顶栏齿轮备份，3 套主题色与全局 Toast 反馈，改一处处处联动。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-title">🏛️ 角色大厅</div>
+              <span class="ssot-pill">角色与主人</span>
+            </div>
+            <p>人物库内置 41 张真实姓名深度角色卡（风格筛选、搜索清除）、我的角色管理与全局唯一主人身份卡（所有角色共用）。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-title">👤 档案</div>
+              <span class="ssot-pill">档案与开关</span>
+            </div>
+            <p>四段双栏结构：此刻（时区感知、位置/心情/穿着、出访状态）/ 开关（含专属旁聊硬闸门）/ 设定 / 记忆与参考。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-title">👗 衣橱</div>
+              <span class="ssot-pill">当前穿着</span>
+            </div>
+            <p>我的衣橱（首张参考图自动挂日常常服）、服装商城 51 套常规款（四维匹配，支持自加商品扩展）、试衣间先试后留（草稿不进备份）。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-title">📷 相册</div>
+              <span class="ssot-pill">封面与最爱</span>
+            </div>
+            <p>照片墙最新在前并生成 480px 缩略图，支持视频播放、最爱标记、设为封面、全中文回收站与批量操作。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-title">🌆 场景</div>
+              <span class="ssot-pill">当前地点</span>
+            </div>
+            <p>36 套场景库（日常明快 / 暗调夜景 / 全身试衣镜筛选，480px 略图，单套/一键收进）、收藏、当前地点与场景生图。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-title">📖 故事</div>
+              <span class="ssot-pill">支线状态</span>
+            </div>
+            <p>支线列表、一句话拟草稿、复制、双入口开启（空间内聊 / 专属私密旁聊）与中场带上下文转旁聊。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-title">🔊 声音</div>
+              <span class="ssot-pill">当前声线</span>
+            </div>
+            <p>全性别通用：12 条 Edge 预置样音开箱秒播、五家语音服务可选、全声线通用试听与永久共享缓存、中文风格筛选。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-title">🧭 出游</div>
+              <span class="ssot-pill">出游通行证</span>
+            </div>
+            <p>跨空间直访与多人互动：事件驱动自动唤醒东道主、实时观战台、迎客通行证、常去场所与自由主题同场。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-title">💾 备份 v4</div>
+              <span class="ssot-pill">备份记录</span>
+            </div>
+            <p>顶栏齿轮进入：Backup v4 图数分离增量（清单 + SHA-256 媒体库 + 引用计数 GC）、快照恢复、核对与 Google Drive 同步。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="screenshots">
+        <div class="section-head">
+          <h2>界面预览（v2.0.14 手机端实拍）</h2>
+          <p>点击任意截图可放大查看完整整页效果。</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="shot-card" data-src="./页面截图-v2.0.14/01-大厅-人物库.webp" data-title="大厅 · 41 张角色库">
+            <div class="shot-frame"><img src="./页面截图-v2.0.14/01-大厅-人物库.webp" alt="大厅 · 41 张角色库" loading="lazy" /></div>
+            <div class="shot-caption">大厅 · 41 张角色库</div>
+          </div>
+          <div class="shot-card" data-src="./页面截图-v2.0.14/04-档案-此刻.webp" data-title="档案 · 此刻状态">
+            <div class="shot-frame"><img src="./页面截图-v2.0.14/04-档案-此刻.webp" alt="档案 · 此刻状态" loading="lazy" /></div>
+            <div class="shot-caption">档案 · 此刻状态</div>
+          </div>
+          <div class="shot-card" data-src="./页面截图-v2.0.14/08-衣橱.webp" data-title="衣橱 · 我的常服">
+            <div class="shot-frame"><img src="./页面截图-v2.0.14/08-衣橱.webp" alt="衣橱 · 我的常服" loading="lazy" /></div>
+            <div class="shot-caption">衣橱 · 我的常服</div>
+          </div>
+          <div class="shot-card" data-src="./页面截图-v2.0.14/09-衣橱-商城.webp" data-title="衣橱 · 服装商城">
+            <div class="shot-frame"><img src="./页面截图-v2.0.14/09-衣橱-商城.webp" alt="衣橱 · 服装商城" loading="lazy" /></div>
+            <div class="shot-caption">衣橱 · 服装商城</div>
+          </div>
+          <div class="shot-card" data-src="./页面截图-v2.0.14/11-场景.webp" data-title="场景 · 当前地点">
+            <div class="shot-frame"><img src="./页面截图-v2.0.14/11-场景.webp" alt="场景 · 当前地点" loading="lazy" /></div>
+            <div class="shot-caption">场景 · 当前地点</div>
+          </div>
+          <div class="shot-card" data-src="./页面截图-v2.0.14/13-故事.webp" data-title="故事 · 支线双入口">
+            <div class="shot-frame"><img src="./页面截图-v2.0.14/13-故事.webp" alt="故事 · 支线双入口" loading="lazy" /></div>
+            <div class="shot-caption">故事 · 支线双入口</div>
+          </div>
+          <div class="shot-card" data-src="./页面截图-v2.0.14/14-声音.webp" data-title="声音 · 12 预置秒听">
+            <div class="shot-frame"><img src="./页面截图-v2.0.14/14-声音.webp" alt="声音 · 12 预置秒听" loading="lazy" /></div>
+            <div class="shot-caption">声音 · 12 预置秒听</div>
+          </div>
+          <div class="shot-card" data-src="./页面截图-v2.0.14/15-出游-正在串门.webp" data-title="出游 · 跨空间串门">
+            <div class="shot-frame"><img src="./页面截图-v2.0.14/15-出游-正在串门.webp" alt="出游 · 跨空间串门" loading="lazy" /></div>
+            <div class="shot-caption">出游 · 跨空间串门</div>
+          </div>
+        </div>
+
+        <div class="gallery-more">
+          <a class="btn btn-secondary" href="https://github.com/LeoBrooks876/Muse-Companion/blob/main/docs/%E9%A1%B5%E9%9D%A2%E6%88%AA%E5%9B%BE-v2.0.14/README.md" target="_blank" rel="noopener">查看全部 19 页截图 →</a>
+        </div>
+      </section>
+
+      <section id="docs">
+        <div class="section-head">
+          <h2>专题文档与指南</h2>
+          <p>快速了解部署规范、跨空间协议、语音与增量备份机制。</p>
+        </div>
+
+        <div class="docs-grid">
+          <a class="doc-link" href="https://github.com/LeoBrooks876/Muse-Companion/blob/main/README.md" target="_blank" rel="noopener">
+            <strong>README.md</strong>
+            <span>完整介绍、一句话安装与免责声明</span>
+          </a>
+          <a class="doc-link" href="https://github.com/LeoBrooks876/Muse-Companion/blob/main/CHANGELOG.md" target="_blank" rel="noopener">
+            <strong>CHANGELOG.md</strong>
+            <span>v2.0.0 – v2.0.23 版本演进与开源发布记录</span>
+          </a>
+          <a class="doc-link" href="https://github.com/LeoBrooks876/Muse-Companion/blob/main/docs/%E6%8C%87%E5%8D%97/%E8%B7%A8%E7%A9%BA%E9%97%B4%E5%87%BA%E6%B8%B8%E7%8E%A9%E6%B3%95.md" target="_blank" rel="noopener">
+            <strong>跨空间出游玩法</strong>
+            <span>新用户三步上手、事件唤醒与双层安全锁</span>
+          </a>
+          <a class="doc-link" href="https://github.com/LeoBrooks876/Muse-Companion/blob/main/docs/%E6%8C%87%E5%8D%97/%E5%A3%B0%E9%9F%B3%E4%B8%8E%E5%A4%87%E4%BB%BD%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener">
+            <strong>声音与备份说明</strong>
+            <span>五家语音服务、试听缓存与 Backup v4</span>
+          </a>
+          <a class="doc-link" href="https://github.com/LeoBrooks876/Muse-Companion/blob/main/docs/%E6%8C%87%E5%8D%97/%E6%BC%94%E8%BF%9B%E9%87%8C%E7%A8%8B%E7%A2%91%E4%B8%8E%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98.md" target="_blank" rel="noopener">
+            <strong>演进里程碑与常见问题</strong>
+            <span>目录结构、版本里程碑与高频 FAQ</span>
+          </a>
+          <a class="doc-link" href="https://github.com/LeoBrooks876/Muse-Companion/blob/main/docs/%E5%BC%80%E5%8F%91/%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1%E5%AE%89%E8%A3%85%E6%B8%85%E5%8D%95.md" target="_blank" rel="noopener">
+            <strong>定时任务安装清单</strong>
+            <span>四条定时任务 ID、模板与专属旁聊绑定规范</span>
+          </a>
+          <a class="doc-link" href="https://github.com/LeoBrooks876/Muse-Companion/blob/main/prompts/visit-protocol.md" target="_blank" rel="noopener">
+            <strong>跨空间开放协议</strong>
+            <span>第三方空间接入与 guest_* / venue_* 协议</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="https://github.com/LeoBrooks876/Muse-Companion" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/LeoBrooks876/Muse-Companion/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/LeoBrooks876/Muse-Companion/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://discord.gg/XyyVZTNTd" target="_blank" rel="noopener">Discord</a>
+        <a href="https://t.me/jspbjl" target="_blank" rel="noopener">Telegram</a>
+      </div>
+      <div class="disclaimer">
+        基于 <a href="https://github.com/LeoBrooks876/Muse-Companion/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> 开源 · 面向个人学习、技术研究与自托管体验的工具框架，不内置亦不代理任何第三方 API Key、语音或云存储服务。请严格遵守所在地法律法规及平台条款，切勿将个人密钥或私密记忆上传至公开仓库。
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图放大预览">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭预览">×</button>
+    <div class="lightbox-panel">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-title" id="lightboxTitle"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var copyBtn = document.getElementById("copyInstallBtn");
+      var promptEl = document.getElementById("installPrompt");
+
+      function showCopied() {
+        copyBtn.textContent = "已复制 ✓";
+        copyBtn.classList.add("copied");
+        setTimeout(function () {
+          copyBtn.textContent = "复制安装指令";
+          copyBtn.classList.remove("copied");
+        }, 2000);
+      }
+
+      copyBtn.addEventListener("click", function () {
+        var text = promptEl.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopied).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showCopied();
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      var lightbox = document.getElementById("lightbox");
+      var lightboxImg = document.getElementById("lightboxImg");
+      var lightboxTitle = document.getElementById("lightboxTitle");
+      var lightboxClose = document.getElementById("lightboxClose");
+
+      function openLightbox(src, title) {
+        lightboxImg.src = src;
+        lightboxImg.alt = title;
+        lightboxTitle.textContent = title;
+        lightbox.classList.add("open");
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        lightboxImg.src = "";
+      }
+
+      document.querySelectorAll(".shot-card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          openLightbox(card.getAttribute("data-src"), card.getAttribute("data-title"));
+        });
+      });
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && lightbox.classList.contains("open")) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
